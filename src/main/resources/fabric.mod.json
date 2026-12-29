@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "shulkerprice",
+  "version": "${version}",
+  "name": "Shulker Price",
+  "description": "Press N to see what a full shulker box of an item is worth.",
+  "license": "CC0-1.0",
+  "environment": "client",
+  "entrypoints": { "client": ["com.shulkerprice.ShulkerPriceMod"] },
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4", "java": ">=25", "fabric-api": "*" }
+}
