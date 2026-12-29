@@ -27,7 +27,6 @@ public class PriceScreen extends Screen {
 	private static boolean perStack = false;
 
 	private final Button[] rows = new Button[ROWS];
-	private final Item[] rowItems = new Item[ROWS];
 	private StringWidget line1, line2, line3;
 	private int left;
 
@@ -44,14 +43,6 @@ public class PriceScreen extends Screen {
 		search.setHint(Component.literal("Search item..."));
 		search.setResponder(this::search);
 		addRenderableWidget(search);
-
-		for (int i = 0; i < ROWS; i++) {
-			final int row = i;
-			rows[i] = addRenderableWidget(Button.builder(Component.empty(), b -> {
-				selected = rowItems[row];
-				update();
-			}).bounds(left, 40 + i * 18, 200, 18).build());
-		}
 
 		EditBox price = new EditBox(font, left, 134, 200, 18, Component.literal("Price"));
 		price.setHint(Component.literal("Price (e.g. 250, 1.5k, 2m)"));
@@ -92,12 +83,16 @@ public class PriceScreen extends Screen {
 			if (name.equals(query)) found.add(0, item);
 			else found.add(item);
 		}
+		// Swap out the old result buttons for new ones
 		for (int i = 0; i < ROWS; i++) {
-			rows[i].visible = i < found.size();
-			if (rows[i].visible) {
-				rowItems[i] = found.get(i);
-				rows[i].setMessage(new ItemStack(rowItems[i]).getHoverName());
-			}
+			if (rows[i] != null) removeWidget(rows[i]);
+			rows[i] = null;
+			if (i >= found.size()) continue;
+			Item item = found.get(i);
+			rows[i] = addRenderableWidget(Button.builder(new ItemStack(item).getHoverName(), b -> {
+				selected = item;
+				update();
+			}).bounds(left, 40 + i * 18, 200, 18).build());
 		}
 	}
 
